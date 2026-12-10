@@ -38,7 +38,7 @@ public sealed class slimy_scylla_tilt_smoothing_moving_average : slimy_scylla_ba
         if (device_report == null) return;
 
         if (device_report is ITabletReport tablet_report) {
-            if (tablet_report.Pressure == 0) {
+            if (tablet_report.Pressure == 0 && !apply_to_hover) {
                 last_tilts = [];
                 Emit?.Invoke(device_report);
                 return;
@@ -57,4 +57,9 @@ public sealed class slimy_scylla_tilt_smoothing_moving_average : slimy_scylla_ba
         ("Amount: Min: 2, Max: 200, Default: 10\n" +
         "The number of reports to average. The higher the value, the higher the smoothing.")]
     public int amount { set; get; }
+
+    [BooleanProperty("Apply to Hover", ""), ToolTip
+        ("Apply to Hover: Min: False, Max: True, Default: False\n" +
+        "When true, the smoothing is applied while hovering. When false, smoothing is turned off while hovering.")]
+    public bool apply_to_hover { set; get; }
 }
