@@ -21,7 +21,6 @@ Never Intercept Pressure on/off: False
 
 ```
 Amount: 7
-Remove Tail Pressure Reports: 1
 ```
 
 ## Massive Smoothing
@@ -43,7 +42,6 @@ Never Intercept Pressure on/off: False
 
 ```
 Amount: 25
-Remove Tail Pressure Reports: 1
 ```
 
 ## Pulled String
@@ -64,7 +62,6 @@ Never Intercept Pressure on/off: True
 
 ```
 Amount: 10
-Remove Tail Pressure Reports: 1
 ```
 
 ## Pressure Gain
@@ -96,7 +93,6 @@ Invert: False
 
 ```
 Amount: 8
-Remove Tail Pressure Reports: 1
 ```
 
 ## Weighted
@@ -131,5 +127,4 @@ Remove Tail Pressure Reports: 1
 
 ```
 Amount: 5
-Remove Tail Pressure Reports: 1
 ```

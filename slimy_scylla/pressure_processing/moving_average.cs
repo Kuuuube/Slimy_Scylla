@@ -10,8 +10,6 @@ namespace slimy_scylla;
 public sealed class slimy_scylla_pressure_processing_moving_average : slimy_scylla_base
 {
     private List<uint> last_pressures = [];
-    private Vector2 last_pos = new();
-    private int tail_reports = 0;
 
     private uint moving_average(uint pressure) {
         last_pressures.Add(pressure);
@@ -38,18 +36,11 @@ public sealed class slimy_scylla_pressure_processing_moving_average : slimy_scyl
 
         if (device_report is ITabletReport report) {
             if (report.Pressure == 0) {
-                if (tail_reports > 0) {
-                    report.Position = last_pos;
-                    tail_reports--;
-                }
                 last_pressures = [];
                 Emit?.Invoke(device_report);
                 return;
             }
-
             report.Pressure = moving_average(report.Pressure);
-            last_pos = report.Position;
-            tail_reports = remove_tail_pressure_reports;
             device_report = report;
         }
 
@@ -61,10 +52,4 @@ public sealed class slimy_scylla_pressure_processing_moving_average : slimy_scyl
         ("Amount: Min: 2, Max: 200, Default: 10\n" +
         "The number of reports to average. The higher the value, the higher the smoothing.")]
     public int amount { set; get; }
-
-    [Property("Remove Tail Pressure Reports"), DefaultPropertyValue(1), ToolTip
-        ("Remove Tail Pressure Reports: Min: 0, Max: 10, Default: 1\n" +
-        "Stops drawing programs from adding their own smoothing at the end of lines which commonly creates \"shoelace line endings\" or \"line tails\".\n" +
-        "Usually setting this to 1 is enough for it function properly. Only increase the value if required.")]
-    public int remove_tail_pressure_reports { set; get; }
 }

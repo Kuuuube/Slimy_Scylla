@@ -11,8 +11,6 @@ public sealed class slimy_scylla_pressure_processing_sample_and_hold : slimy_scy
 {
     private uint hold_pressure = 0;
     private int samples = 0;
-    private Vector2 last_pos = new();
-    private int tail_reports = 0;
 
     public override event Action<IDeviceReport>? Emit;
     public override void Consume(IDeviceReport? device_report)
@@ -20,17 +18,12 @@ public sealed class slimy_scylla_pressure_processing_sample_and_hold : slimy_scy
         if (device_report == null) return;
 
         if (device_report is ITabletReport report) {
-            samples++;
-
             if (report.Pressure == 0) {
-                if (tail_reports > 0) {
-                    report.Position = last_pos;
-                    tail_reports--;
-                }
                 samples = 0;
                 Emit?.Invoke(device_report);
                 return;
             }
+            samples++;
 
             if (samples == sample_number) {
                 hold_pressure = report.Pressure;
@@ -40,8 +33,6 @@ public sealed class slimy_scylla_pressure_processing_sample_and_hold : slimy_scy
                 report.Pressure = hold_pressure;
             }
 
-            last_pos = report.Position;
-            tail_reports = remove_tail_pressure_reports;
             device_report = report;
         }
 
@@ -53,10 +44,4 @@ public sealed class slimy_scylla_pressure_processing_sample_and_hold : slimy_scy
         ("Sample Number: Min: 1, Max: 100, Default: 15\n" +
         "The number of samples before locking pressure.")]
     public int sample_number { set; get; }
-
-    [Property("Remove Tail Pressure Reports"), DefaultPropertyValue(1), ToolTip
-        ("Remove Tail Pressure Reports: Min: 0, Max: 10, Default: 1\n" +
-        "Stops drawing programs from adding their own smoothing at the end of lines which commonly creates \"shoelace line endings\" or \"line tails\".\n" +
-        "Usually setting this to 1 is enough for it function properly. Only increase the value if required.")]
-    public int remove_tail_pressure_reports { set; get; }
 }
