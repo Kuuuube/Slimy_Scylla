@@ -22,7 +22,7 @@ public sealed class slimy_scylla_pressure_processing_moving_average : slimy_scyl
 
         uint total = 0;
         foreach (uint last_pressure in last_pressures) {
-            total += pressure;
+            total += last_pressure;
         }
 
         pressure = total / (uint)last_pressures.Count;
