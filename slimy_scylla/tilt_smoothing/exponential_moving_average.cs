@@ -29,6 +29,14 @@ public sealed class slimy_scylla_tilt_smoothing_exponential_moving_average : sli
     {
         if (device_report == null) return;
 
+        if (device_report is ITabletReport tablet_report) {
+            if (tablet_report.Pressure == 0) {
+                last_tilt = new();
+                Emit?.Invoke(device_report);
+                return;
+            }
+        }
+
         if (device_report is ITiltReport report) {
             report.Tilt = exponential_moving_average(report.Tilt);
             device_report = report;

@@ -37,6 +37,14 @@ public sealed class slimy_scylla_tilt_smoothing_moving_average : slimy_scylla_ba
     {
         if (device_report == null) return;
 
+        if (device_report is ITabletReport tablet_report) {
+            if (tablet_report.Pressure == 0) {
+                last_tilts = [];
+                Emit?.Invoke(device_report);
+                return;
+            }
+        }
+
         if (device_report is ITiltReport report) {
             report.Tilt = moving_average(report.Tilt);
             device_report = report;
