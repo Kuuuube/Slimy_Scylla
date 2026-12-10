@@ -20,6 +20,8 @@ Documentation on all input processing methods, including a reasonable range for 
 
 [Tilt Smoothing](./docs/tilt_smoothing/tilt_smoothing.md)
 
+[Rotation Smoothing](./docs/rotation_smoothing/rotation_smoothing.md)
+
 [Dynamic](./docs/dynamic/dynamic.md)
 
 [Input Degradation](./docs/input_degradation/input_degradation.md)
