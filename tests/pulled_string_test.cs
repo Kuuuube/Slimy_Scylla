@@ -10,7 +10,19 @@ public class pulled_string_test
     public void test_pulled_string(PulledStringData data)
     {
         var pulled_string = new slimy_scylla_position_smoothing_pulled_string();
-        pulled_string.pulled_string(data.position, data.string_length_lines, data.delta);
+        var pulled_string_result = pulled_string.pulled_string(data.position, data.string_length_lines, data.delta);
+
+        // if position or IsFinite is NaN or infinity it's expected that the output will end up as NaN or infinity
+        if (!float.IsNaN(data.position.X) && !float.IsNaN(data.position.Y) &&
+            !float.IsNaN(data.string_length_lines.X) && !float.IsNaN(data.string_length_lines.Y))
+        {
+            Assert.True(!float.IsNaN(pulled_string_result.X) && !float.IsNaN(pulled_string_result.Y));
+        }
+        if (float.IsFinite(data.position.X) && float.IsFinite(data.position.Y) &&
+            float.IsFinite(data.string_length_lines.X) && float.IsFinite(data.string_length_lines.Y))
+        {
+            Assert.True(float.IsFinite(pulled_string_result.X) && float.IsFinite(pulled_string_result.Y));
+        }
     }
 
     public static TheoryData<PulledStringData> testData =
