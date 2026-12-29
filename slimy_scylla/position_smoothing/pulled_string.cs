@@ -16,7 +16,7 @@ public sealed class slimy_scylla_position_smoothing_pulled_string : slimy_scylla
     private int tail_reports = 0;
 
     internal Vector2 pulled_string(Vector2 position, Vector2 string_length_lines, Vector2 delta) {
-        if (float.IsNaN(delta.X) || float.IsNaN(delta.Y))
+        if (!float.IsFinite(delta.X) || !float.IsFinite(delta.Y))
         {
             Log.Write("Slimy Scylla", "NaN delta caught, returning current exact position");
             last_position = position;
@@ -24,6 +24,7 @@ public sealed class slimy_scylla_position_smoothing_pulled_string : slimy_scylla
         }
 
         var m_slope = (position.Y - (position.Y + delta.Y)) / (position.X - (position.X + delta.X));
+        if (!float.IsFinite(m_slope)) m_slope = 0;
         var a_radius = string_length_lines.X;
         var b_radius = string_length_lines.Y;
 
@@ -40,6 +41,7 @@ public sealed class slimy_scylla_position_smoothing_pulled_string : slimy_scylla
         // intersection (rearranged to x): x = √(b_radius ^ 2 / (m_slope ^ 2 + b_radius ^ 2 / a_radius ^ 2))
 
         var string_length_x = Math.Sqrt(b_radius2 / (m_slope2 + b_radius2 / a_radius2));
+        if (!double.IsFinite(string_length_x)) string_length_x = 0;
         var string_length_y = m_slope * string_length_x;
 
         // String length deltas must be absoluted then adjusted to the delta's sign since we're only solving for a semicircle intersection instead of a full circle (which makes the math more simple)
