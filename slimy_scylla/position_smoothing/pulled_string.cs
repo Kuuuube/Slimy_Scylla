@@ -24,7 +24,6 @@ public sealed class slimy_scylla_position_smoothing_pulled_string : slimy_scylla
         }
 
         var m_slope = (position.Y - (position.Y + delta.Y)) / (position.X - (position.X + delta.X));
-        if (!float.IsFinite(m_slope)) m_slope = 0;
         var a_radius = string_length_lines.X;
         var b_radius = string_length_lines.Y;
 
@@ -41,8 +40,13 @@ public sealed class slimy_scylla_position_smoothing_pulled_string : slimy_scylla
         // intersection (rearranged to x): x = √(b_radius ^ 2 / (m_slope ^ 2 + b_radius ^ 2 / a_radius ^ 2))
 
         var string_length_x = Math.Sqrt(b_radius2 / (m_slope2 + b_radius2 / a_radius2));
-        if (!double.IsFinite(string_length_x)) string_length_x = 0;
         var string_length_y = m_slope * string_length_x;
+        // If the slope is fully vertical (deltas: x = 0, y = ?), avoid breaking due to infinities
+        if (!double.IsNormal(string_length_x))
+        {
+            string_length_x = 0;
+            string_length_y = b_radius;
+        }
 
         // String length deltas must be absoluted then adjusted to the delta's sign since we're only solving for a semicircle intersection instead of a full circle (which makes the math more simple)
         position = new Vector2(position.X - (float)Math.Abs(string_length_x) * Math.Sign(delta.X), position.Y - (float)Math.Abs(string_length_y) * Math.Sign(delta.Y));
