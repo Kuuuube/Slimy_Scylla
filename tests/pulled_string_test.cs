@@ -67,6 +67,38 @@ public class pulled_string_test
         new PulledStringData(Vector2.One, Vector2.UnitY, Vector2.UnitY, Vector2.UnitX),
         new PulledStringData(Vector2.UnitY, Vector2.One, Vector2.UnitY, Vector2.Zero),
 
+        // String length zero cardinal directions by 1
+        new PulledStringData(Vector2.UnitX, Vector2.Zero, Vector2.UnitX, Vector2.UnitX),
+        new PulledStringData(new Vector2(-1, 0), Vector2.Zero, new Vector2(-1, 0), new Vector2(-1, 0)),
+        new PulledStringData(Vector2.UnitY, Vector2.Zero, Vector2.UnitY, Vector2.UnitY),
+        new PulledStringData(new Vector2(0, -1), Vector2.Zero, new Vector2(0, -1), new Vector2(0, -1)),
+
+        // String length zero cardinal directions larger
+        // X
+        new PulledStringData(new Vector2(10, 0), Vector2.Zero, new Vector2(10, 0), new Vector2(10, 0)),
+        new PulledStringData(new Vector2(25, 0), Vector2.Zero, new Vector2(25, 0), new Vector2(25, 0)),
+        new PulledStringData(new Vector2(50, 0), Vector2.Zero, new Vector2(50, 0), new Vector2(50, 0)),
+        new PulledStringData(new Vector2(75, 0), Vector2.Zero, new Vector2(75, 0), new Vector2(75, 0)),
+        new PulledStringData(new Vector2(100, 0), Vector2.Zero, new Vector2(100, 0), new Vector2(100, 0)),
+        // -X
+        new PulledStringData(new Vector2(-10, 0), Vector2.Zero, new Vector2(-10, 0), new Vector2(-10, 0)),
+        new PulledStringData(new Vector2(-25, 0), Vector2.Zero, new Vector2(-25, 0), new Vector2(-25, 0)),
+        new PulledStringData(new Vector2(-50, 0), Vector2.Zero, new Vector2(-50, 0), new Vector2(-50, 0)),
+        new PulledStringData(new Vector2(-75, 0), Vector2.Zero, new Vector2(-75, 0), new Vector2(-75, 0)),
+        new PulledStringData(new Vector2(-100, 0), Vector2.Zero, new Vector2(-100, 0), new Vector2(-100, 0)),
+        // Y
+        new PulledStringData(new Vector2(0, 10), Vector2.Zero, new Vector2(0, 10), new Vector2(0, 10)),
+        new PulledStringData(new Vector2(0, 25), Vector2.Zero, new Vector2(0, 25), new Vector2(0, 25)),
+        new PulledStringData(new Vector2(0, 50), Vector2.Zero, new Vector2(0, 50), new Vector2(0, 50)),
+        new PulledStringData(new Vector2(0, 75), Vector2.Zero, new Vector2(0, 75), new Vector2(0, 75)),
+        new PulledStringData(new Vector2(0, 100), Vector2.Zero, new Vector2(0, 100), new Vector2(0, 100)),
+        // -Y
+        new PulledStringData(new Vector2(0, -10), Vector2.Zero, new Vector2(0, -10), new Vector2(0, -10)),
+        new PulledStringData(new Vector2(0, -25), Vector2.Zero, new Vector2(0, -25), new Vector2(0, -25)),
+        new PulledStringData(new Vector2(0, -50), Vector2.Zero, new Vector2(0, -50), new Vector2(0, -50)),
+        new PulledStringData(new Vector2(0, -75), Vector2.Zero, new Vector2(0, -75), new Vector2(0, -75)),
+        new PulledStringData(new Vector2(0, -100), Vector2.Zero, new Vector2(0, -100), new Vector2(0, -100)),
+
         // 600 random integers
         new PulledStringData(new Vector2(75178, 29881), new Vector2(48746, 17865), new Vector2(43446, 54166), null),
         new PulledStringData(new Vector2(16217, 61268), new Vector2(65189, 2163), new Vector2(27460, 34393), null),
