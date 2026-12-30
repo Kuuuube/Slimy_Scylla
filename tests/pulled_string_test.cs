@@ -16,16 +16,19 @@ public class pulled_string_test
         if (!float.IsNaN(data.position.X) && !float.IsNaN(data.position.Y) &&
             !float.IsNaN(data.string_length_lines.X) && !float.IsNaN(data.string_length_lines.Y))
         {
-            Assert.True(!float.IsNaN(pulled_string_result.X) && !float.IsNaN(pulled_string_result.Y));
+            Assert.True(!float.IsNaN(pulled_string_result.X) && !float.IsNaN(pulled_string_result.Y),
+                $"NaN check failed. Data: <position: {data.position}, string_length_lines: {data.string_length_lines}, delta: {data.delta}> \nGot: {pulled_string_result}");
         }
         if (float.IsFinite(data.position.X) && float.IsFinite(data.position.Y) &&
             float.IsFinite(data.string_length_lines.X) && float.IsFinite(data.string_length_lines.Y))
         {
-            Assert.True(float.IsFinite(pulled_string_result.X) && float.IsFinite(pulled_string_result.Y));
+            Assert.True(float.IsFinite(pulled_string_result.X) && float.IsFinite(pulled_string_result.Y),
+                $"Finite check failed. Data: <position: {data.position}, string_length_lines: {data.string_length_lines}, delta: {data.delta}> \nGot: {pulled_string_result}");
         }
         if (data.result != null)
         {
-            Assert.True(pulled_string_result == data.result);
+            Assert.True(pulled_string_result == data.result,
+                $"Data: <position: {data.position}, string_length_lines: {data.string_length_lines}, delta: {data.delta}> \nExpected: <{data.result.Value.X}f, {data.result.Value.Y}f>, Actual: <{pulled_string_result.X}f, {pulled_string_result.Y}f>");
         }
     }
 
