@@ -12,7 +12,7 @@ public class pulled_string_test
         var pulled_string = new slimy_scylla_position_smoothing_pulled_string();
         var pulled_string_result = pulled_string.pulled_string(data.position, data.string_length_lines, data.delta);
 
-        // if position or IsFinite is NaN or infinity it's expected that the output will end up as NaN or infinity
+        // if position or string_length_lines is NaN or infinity it's expected that the output will end up as NaN or infinity
         if (!float.IsNaN(data.position.X) && !float.IsNaN(data.position.Y) &&
             !float.IsNaN(data.string_length_lines.X) && !float.IsNaN(data.string_length_lines.Y))
         {
